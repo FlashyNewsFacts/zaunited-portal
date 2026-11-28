@@ -4,7 +4,7 @@
  *
  * Rules:
  *  - one faction per platform, and no follower counts here (they come from the census)
- *  - a faction's achievement must belong to a story day that is officially recorded
+ *  - each faction achievement must belong to a story day that is officially recorded
  *  - the hierarchy is the approved six ranks, in order, with nobody promoted
  *  - proposals are open ideas only: no votes, winners or rankings
  */
@@ -21,8 +21,16 @@ export interface Faction {
   heraldry: string;
   identity: string;
   petition: { author: string; text: string } | null;
-  achievement: { day: number; points: string[] } | null;
+  /** Story progress per recorded story day, oldest first. */
+  achievements: { day: number; points: string[] }[];
   invitation: string | null;
+}
+
+/** An optional story prompt for visitors (no voting, results or counts). */
+export interface Callout {
+  title: string;
+  question: string;
+  text: string;
 }
 
 export interface Proposal {
@@ -34,12 +42,13 @@ export interface Realm {
   factions: Faction[];
   ranks: string[];
   proposals: Proposal[];
+  callout?: Callout;
 }
 
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 const isText = (v: unknown, max: number): v is string => typeof v === 'string' && v.trim().length > 0 && v.length <= max;
 
-const ALLOWED_FACTION_KEYS = ['platform', 'name', 'crest', 'heraldry', 'identity', 'petition', 'achievement', 'invitation'];
+const ALLOWED_FACTION_KEYS = ['platform', 'name', 'crest', 'heraldry', 'identity', 'petition', 'achievements', 'invitation'];
 const ALLOWED_PROPOSAL_KEYS = ['title', 'status'];
 
 export function validateRealm(raw: unknown, kingdom: KingdomData): string[] {
@@ -74,22 +83,40 @@ export function validateRealm(raw: unknown, kingdom: KingdomData): string[] {
           errors.push(`${where}: petition must be null or { "author", "text" } from a genuine community comment.`);
         }
       }
-      if (f.achievement !== null) {
-        const a = f.achievement;
-        if (!isObject(a) || typeof a.day !== 'number' || !Array.isArray(a.points) || a.points.length === 0) {
-          errors.push(`${where}: achievement must be null or { "day", "points": [...] }.`);
-        } else {
-          if (!recordedDays.has(a.day)) {
-            errors.push(`${where}: achievement is for Story Day ${a.day}, which is not recorded as published in data/kingdom.json.`);
+      if (!Array.isArray(f.achievements)) {
+        errors.push(`${where}: achievements must be a list (it can be empty: []).`);
+      } else {
+        let previousDay = 0;
+        f.achievements.forEach((a: unknown, ai) => {
+          const aw = `${where}.achievements[${ai}]`;
+          if (!isObject(a) || typeof a.day !== 'number' || !Array.isArray(a.points) || a.points.length === 0) {
+            return void errors.push(`${aw} must be { "day", "points": [...] }.`);
           }
-          if (!a.points.every((p) => isText(p, 240))) errors.push(`${where}: every achievement point must be text (up to 240 characters).`);
-        }
+          if (!recordedDays.has(a.day)) {
+            errors.push(`${aw}: Story Day ${a.day} is not recorded as published in data/kingdom.json.`);
+          }
+          if (a.day <= previousDay) errors.push(`${aw}: achievements must be in story-day order, one entry per day.`);
+          previousDay = a.day;
+          if (!a.points.every((p) => isText(p, 240))) errors.push(`${aw}: every point must be text (up to 240 characters).`);
+        });
       }
       if (f.invitation !== null && !isText(f.invitation, 240)) errors.push(`${where}: invitation must be null or text.`);
       if (f.petition === null && f.invitation === null) {
         errors.push(`${where}: a faction without a petition needs an invitation for its community.`);
       }
     });
+  }
+
+  // --- Optional story prompt
+  if (raw.callout !== undefined) {
+    const c = raw.callout;
+    if (!isObject(c) || !isText(c.title, 80) || !isText(c.question, 120) || !isText(c.text, 240)) {
+      errors.push('"callout" must be { "title", "question", "text" } (short texts).');
+    } else {
+      for (const key of Object.keys(c)) {
+        if (!['title', 'question', 'text'].includes(key)) errors.push(`callout.${key} is not allowed (no votes or results).`);
+      }
+    }
   }
 
   // --- Royal Hierarchy

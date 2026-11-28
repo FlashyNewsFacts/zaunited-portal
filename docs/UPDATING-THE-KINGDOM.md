@@ -158,6 +158,8 @@ For the next day, add another block after it (with a comma between):
 
 Rules the check enforces:
 - Days must go 1, 2, 3… in order with no gaps. Recording a day twice is rejected.
+- If a day's real publication date is unknown, use `"publishedOn": null`: the site shows "date not recorded" (never a guessed date). Replace it once known.
+- Optional `"highlights": [ "...", "..." ]` lists the kingdom-wide events of that day in the Chronicle.
 - A release is listed once per day, links must point to that platform, and the same video can't belong to two days.
 - `publishedOn` can't be in the future and can't be earlier than the day before.
 - `links` is optional. It can include `youtube`, `tiktok` and `instagram`, each a full `https://` address.

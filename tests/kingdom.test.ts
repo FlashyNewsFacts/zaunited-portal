@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { deriveKingdom, validateKingdom, type KingdomData } from '../src/lib/kingdom.ts';
 
-const TODAY = new Date('2026-11-26T12:00:00Z');
+// The real date: recorded data is never in the future, and "future" cases below use 2099.
+const TODAY = new Date();
 
 function load(): KingdomData {
   return JSON.parse(readFileSync(new URL('../data/kingdom.json', import.meta.url), 'utf8'));
@@ -232,7 +233,7 @@ test('story days must start at Day 1 and be recorded in order', () => {
 test('future-dated and unsafe story-day records are rejected', () => {
   const data = load();
   data.story.storyDays = [
-    { day: 1, title: 'Not out yet', publishedOn: '2026-12-25', links: { youtube: 'javascript:alert(1)' } },
+    { day: 1, title: 'Not out yet', publishedOn: '2099-12-25', links: { youtube: 'javascript:alert(1)' } },
   ];
   const errors = errorsFor(data);
   assert.ok(errors.some((e) => e.includes('is in the future')));
@@ -329,14 +330,14 @@ test('confirming later parts or platform versions never advances the Hollowing a
   const data = load();
   const day1 = data.story.storyDays[0];
   const before = deriveKingdom(data).storyDaysRemaining;
-  assert.equal(before, 29);
+  assert.equal(before, 30 - data.story.storyDays.length);
   for (const r of day1.releases ?? []) {
     r.status = 'published';
     assert.deepEqual(errorsFor(data), []);
-    assert.equal(deriveKingdom(data).storyDaysRemaining, 29, `${r.platform} ${r.label} published`);
+    assert.equal(deriveKingdom(data).storyDaysRemaining, before, `${r.platform} ${r.label} published`);
   }
   day1.releases?.push({ platform: 'youtube', label: 'Day 1 (re-upload)', status: 'published' });
-  assert.equal(deriveKingdom(data).storyDaysRemaining, 29, 'an extra version of Day 1 is still Day 1');
+  assert.equal(deriveKingdom(data).storyDaysRemaining, before, 'an extra version of Day 1 is still Day 1');
 });
 
 test('planned releases are never counted as published, and the build warns until one is confirmed', () => {
@@ -346,4 +347,43 @@ test('planned releases are never counted as published, and the build warns until
   if (confirmed.length === 0) assert.ok(warnings.some((w) => w.includes('none of its releases is confirmed')));
   data.story.storyDays[0].releases![0].status = 'published';
   assert.ok(!validateKingdom(data, TODAY).warnings.some((w) => w.includes('none of its releases')));
+});
+
+test('canon: Days 1-3 are recorded once each, and the Hollowing shows 27 story days', () => {
+  const data = load();
+  assert.deepEqual(data.story.storyDays.map((d) => d.day), [1, 2, 3]);
+  assert.equal(deriveKingdom(data).storyDaysRemaining, 27);
+  const day3 = data.story.storyDays[2];
+  assert.equal(day3.title, 'Season 1, Story Day 3: The Royal Foundations');
+  assert.equal(day3.publishedOn, '2026-11-28');
+  assert.equal(data.story.storyDays[1].publishedOn, null, 'Day 2 date was not supplied, so it is not invented');
+});
+
+test('Day 3: only the YouTube episode is published; TikTok and Instagram parts are pending', () => {
+  const day3 = load().story.storyDays[2];
+  assert.deepEqual(
+    day3.releases?.map((r) => `${r.platform} ${r.label}: ${r.status}`),
+    [
+      'youtube Day 3 (combined episode): published',
+      'tiktok Part 1: planned',
+      'tiktok Part 2: planned',
+      'instagram Part 1: planned',
+      'instagram Part 2: planned',
+    ],
+  );
+  assert.ok(day3.releases?.every((r) => r.url === undefined), 'no invented links');
+});
+
+test('Day 3: publishing the pending TikTok and Instagram parts later never moves the countdown', () => {
+  const data = load();
+  for (const r of data.story.storyDays[2].releases ?? []) r.status = 'published';
+  assert.deepEqual(errorsFor(data), []);
+  assert.equal(deriveKingdom(data).storyDaysRemaining, 27);
+});
+
+test('a story day with an unknown publication date warns, but never invents one', () => {
+  const data = load();
+  const { errors, warnings } = validateKingdom(data, TODAY);
+  assert.deepEqual(errors, []);
+  assert.ok(warnings.some((w) => w.includes('storyDays[1]') && w.includes('not recorded')));
 });

@@ -29,25 +29,56 @@ test('first petitions are the genuine Day 1 requests, and the Moonveil Court is 
     text: 'we need a house for me and a wall to protect from animals',
   });
   assert.equal(moon.petition, null);
-  assert.equal(moon.achievement, null);
   assert.match(moon.invitation ?? '', /first eligible community petition/);
   assert.doesNotMatch(moon.invitation ?? '', /no members|empty/i);
 });
 
-test('Day 1 achievements: an unhatched egg, an unfinished house and a wall that stopped a boar', () => {
-  const ember = realm().factions.find((f) => f.platform === 'youtube')!;
-  const stone = realm().factions.find((f) => f.platform === 'tiktok')!;
-  assert.equal(ember.achievement?.day, 1);
-  assert.ok(ember.achievement?.points.some((p) => p.includes('has not hatched')));
-  assert.ok(!ember.achievement?.points.some((p) => /evil/i.test(p)), 'foreshadowing only, never "evil"');
-  assert.ok(stone.achievement?.points.some((p) => p.includes('not finished')));
-  assert.ok(stone.achievement?.points.some((p) => p.includes('boar')));
+const faction = (p: string) => realm().factions.find((f) => f.platform === p)!;
+const day = (p: string, d: number) => faction(p).achievements.find((a) => a.day === d)?.points.join(' ') ?? '';
+
+test('Day 1 achievements are preserved: an unhatched egg, an unfinished house and a wall that stopped a boar', () => {
+  assert.match(day('youtube', 1), /has not hatched/);
+  assert.doesNotMatch(day('youtube', 1), /evil/i);
+  assert.match(day('tiktok', 1), /not finished/);
+  assert.match(day('tiktok', 1), /boar/);
+});
+
+test('Day 3: the egg has cracked but not hatched, and its nature stays unknown', () => {
+  const all = realm().factions.flatMap((f) => f.achievements.flatMap((a) => a.points)).join(' ');
+  assert.match(day('youtube', 3), /violet crack/);
+  assert.match(day('youtube', 3), /has not hatched/);
+  assert.doesNotMatch(all, /\b(egg|dragon) (has )?hatched\b|\bhatchling\b/i);
+  assert.doesNotMatch(all, /evil/i);
+});
+
+test('Day 3: the castle is under construction, not finished, around the recognisable red hut', () => {
+  assert.match(day('youtube', 3), /under construction, not finished/);
+  assert.match(day('youtube', 3), /red hut, which stays recognisable/);
+  const all = JSON.stringify(realm());
+  assert.doesNotMatch(all, /castle (is )?(complete|completed|finished|built)\b/i);
+});
+
+test('Day 3: Moonveil progress comes from the YouTube story day, and the Stonewright Guild keeps its Day 1 work', () => {
+  assert.match(day('instagram', 3), /Tol emerges/);
+  assert.match(day('instagram', 3), /Instagram versions are still pending/);
+  assert.match(day('tiktok', 3), /wall still stands/);
+  assert.match(faction('tiktok').invitation ?? '', /welcomes new petitions/);
+});
+
+test('the egg prompt invites comments only: no votes, results or counts', () => {
+  const c = realm().callout!;
+  assert.equal(c.title, 'The dragon egg has cracked.');
+  assert.equal(c.question, 'Protect it or investigate it?');
+  assert.match(c.text, /no vote count/);
+  const r = realm() as unknown as { callout: Record<string, unknown> };
+  r.callout.votes = 10;
+  assert.ok(validateRealm(r, kingdom()).some((e) => e.includes('callout.votes is not allowed')));
 });
 
 test('a faction cannot claim an achievement from an unpublished story day', () => {
   const k = kingdom();
   k.story.storyDays = [];
-  assert.ok(validateRealm(realm(), k).some((e) => e.includes('Story Day 1, which is not recorded')));
+  assert.ok(validateRealm(realm(), k).some((e) => e.includes('Story Day 1 is not recorded')));
 });
 
 test('follower counts cannot be duplicated into realm.json', () => {

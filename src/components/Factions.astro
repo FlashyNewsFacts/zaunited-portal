@@ -74,6 +74,7 @@ const shortName = (name: string) => name.replace(/^The /, 'the ');
                     <p>“{f.petition.text}”</p>
                     <cite>{f.petition.author}</cite>
                   </blockquote>
+                  {f.invitation && <p class="faction-invite">{f.invitation}</p>}
                 </div>
               ) : (
                 <div class="faction-block">
@@ -82,21 +83,16 @@ const shortName = (name: string) => name.replace(/^The /, 'the ');
                 </div>
               )}
 
-              {f.achievement ? (
+              {[...f.achievements].reverse().map((a) => (
                 <div class="faction-block">
-                  <p class="faction-label">Story Day {f.achievement.day} achievement</p>
+                  <p class="faction-label">Story Day {a.day}</p>
                   <ul class="faction-points" role="list">
-                    {f.achievement.points.map((p) => (
+                    {a.points.map((p) => (
                       <li>{p}</li>
                     ))}
                   </ul>
                 </div>
-              ) : (
-                <div class="faction-block">
-                  <p class="faction-label">Story progress</p>
-                  <p class="faction-invite">Awaiting the Court's first petition.</p>
-                </div>
-              )}
+              ))}
 
               <a
                 class="btn btn--ghost faction-join"
@@ -111,6 +107,30 @@ const shortName = (name: string) => name.replace(/^The /, 'the ');
         })
       }
     </div>
+
+    {
+      realm.callout && (
+        <section class="callout card reveal" aria-labelledby="callout-title">
+          <p class="callout-title" id="callout-title">
+            {realm.callout.title}
+          </p>
+          <p class="callout-question">{realm.callout.question}</p>
+          <p class="callout-text">{realm.callout.text}</p>
+          <ul class="callout-links" role="list">
+            {realm.factions.map((f) => {
+              const platform = platformById(f.platform);
+              return (
+                <li>
+                  <a href={platform.profileUrl} rel="noopener">
+                    {platform.name}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )
+    }
   </div>
 </section>
 
@@ -257,6 +277,56 @@ const shortName = (name: string) => name.replace(/^The /, 'the ');
   .faction-invite {
     color: var(--text-muted);
     font-size: 0.95rem;
+  }
+
+  .callout {
+    max-width: 40rem;
+    margin: 20px auto 0;
+    padding: 20px;
+    display: grid;
+    gap: 6px;
+    text-align: center;
+    border-color: rgba(167, 139, 250, 0.45);
+    background: linear-gradient(135deg, rgba(91, 33, 182, 0.28), var(--surface));
+  }
+
+  .callout-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #e9ddff;
+  }
+
+  .callout-question {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.35rem;
+    color: var(--gold);
+  }
+
+  .callout-text {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+
+  .callout-links {
+    list-style: none;
+    margin: 6px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 18px;
+  }
+
+  .callout-links a {
+    display: inline-block;
+    padding-block: 8px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 0.06em;
   }
 
   .faction-join {
