@@ -2,20 +2,20 @@
   "_readme": "Kingdom records for the ZAUNITED Kingdom Portal. Edit carefully: see docs/UPDATING-THE-KINGDOM.md. Never enter a number you have not verified yourself.",
   "population": {
     "youtube": {
-      "count": 7,
-      "verifiedAt": "2026-11-26",
+      "count": 15,
+      "verifiedAt": "2026-11-28",
       "source": "YouTube Studio",
       "method": "manual"
     },
     "tiktok": {
       "count": 3,
-      "verifiedAt": "2026-11-26",
+      "verifiedAt": "2026-11-28",
       "source": "TikTok profile",
       "method": "manual"
     },
     "instagram": {
       "count": 6,
-      "verifiedAt": "2026-11-26",
+      "verifiedAt": "2026-11-28",
       "source": "Instagram profile",
       "method": "manual"
     }
@@ -94,6 +94,80 @@
             "platform": "instagram",
             "label": "Part 2",
             "status": "published"
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "title": "Season 1, Story Day 2",
+        "publishedOn": null,
+        "releases": [
+          {
+            "platform": "youtube",
+            "label": "Day 2 (combined episode)",
+            "status": "published"
+          },
+          {
+            "platform": "tiktok",
+            "label": "Part 1",
+            "status": "published"
+          },
+          {
+            "platform": "tiktok",
+            "label": "Part 2",
+            "status": "published"
+          },
+          {
+            "platform": "instagram",
+            "label": "Part 1",
+            "status": "published"
+          },
+          {
+            "platform": "instagram",
+            "label": "Part 2",
+            "status": "published"
+          }
+        ]
+      },
+      {
+        "day": 3,
+        "title": "Season 1, Story Day 3: The Royal Foundations",
+        "publishedOn": "2026-11-28",
+        "highlights": [
+          "New villagers and newcomers arrive in Zaun.",
+          "Three faction encampments are now established.",
+          "A food and supply system begins to grow.",
+          "Forge and mining work begins.",
+          "New soldiers join, and the kingdom’s military begins to organise.",
+          "Construction continues around King Mesmer’s royal red hut.",
+          "The factions work together more closely against the Hollowing.",
+          "On Story Day 3, a violet crack appeared across the mysterious dragon egg. What lies within remains unknown."
+        ],
+        "releases": [
+          {
+            "platform": "youtube",
+            "label": "Day 3 (combined episode)",
+            "status": "published"
+          },
+          {
+            "platform": "tiktok",
+            "label": "Part 1",
+            "status": "planned"
+          },
+          {
+            "platform": "tiktok",
+            "label": "Part 2",
+            "status": "planned"
+          },
+          {
+            "platform": "instagram",
+            "label": "Part 1",
+            "status": "planned"
+          },
+          {
+            "platform": "instagram",
+            "label": "Part 2",
+            "status": "planned"
           }
         ]
       }

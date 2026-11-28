@@ -11,14 +11,28 @@
         "author": "@AkhiFR",
         "text": "A dragon to defend thy king 🐉"
       },
-      "achievement": {
-        "day": 1,
-        "points": [
-          "King Mesmer receives a mysterious obsidian-black dragon egg, marked with glowing violet patterns.",
-          "The egg has not hatched.",
-          "Its violet glow bears a curious resemblance to the Hollowing. What that means, no one yet knows."
-        ]
-      },
+      "achievements": [
+        {
+          "day": 1,
+          "points": [
+            "King Mesmer receives a mysterious obsidian-black dragon egg, marked with glowing violet patterns.",
+            "The egg has not hatched.",
+            "Its violet glow bears a curious resemblance to the Hollowing. What that means, no one yet knows."
+          ]
+        },
+        {
+          "day": 3,
+          "points": [
+            "A royal chef joins Zaun, and a food stand opens.",
+            "Weaponsmiths begin building a forge, and miners start searching for useful metal.",
+            "More builders and construction supplies arrive.",
+            "An Ember commander and another soldier join the kingdom.",
+            "Castle construction begins around King Mesmer’s royal red hut, which stays recognisable. The castle is under construction, not finished.",
+            "A violet crack appears across the dragon egg. It has not hatched, and what lies within remains unknown.",
+            "These are story developments, separate from the kingdom’s follower milestones."
+          ]
+        }
+      ],
       "invitation": null
     },
     {
@@ -31,15 +45,24 @@
         "author": "Apple.222",
         "text": "we need a house for me and a wall to protect from animals"
       },
-      "achievement": {
-        "day": 1,
-        "points": [
-          "Mesmer lays the foundation of a house. It is not finished yet.",
-          "He builds a knee-high defensive wall, and it stops a curious wandering boar.",
-          "This is community-requested story progress, separate from the kingdom's Village and Defences milestones."
-        ]
-      },
-      "invitation": null
+      "achievements": [
+        {
+          "day": 1,
+          "points": [
+            "Mesmer lays the foundation of a house. It is not finished yet.",
+            "He builds a knee-high defensive wall, and it stops a curious wandering boar.",
+            "This is community-requested story progress, separate from the kingdom's Village and Defences milestones."
+          ]
+        },
+        {
+          "day": 3,
+          "points": [
+            "The Guild sets up its own faction tent and settlement area, one of Zaun’s three faction encampments.",
+            "The Day 1 defensive wall still stands, and the house foundation is still unfinished."
+          ]
+        }
+      ],
+      "invitation": "The Guild welcomes new petitions from TikTok Zaunites."
     },
     {
       "platform": "instagram",
@@ -48,14 +71,45 @@
       "heraldry": "Midnight blue, silver and violet, bearing a veiled crescent",
       "identity": "Keepers of mystery, creativity and unrealised potential.",
       "petition": null,
-      "achievement": null,
+      "achievements": [
+        {
+          "day": 3,
+          "points": [
+            "Tol emerges mysteriously from the ground. Where Tol came from, and why, is unexplained.",
+            "Commander O’Neill and Lieutenant Charlie return, and the Moonveil soldiers continue serving Zaun.",
+            "The Court establishes its own encampment.",
+            "These events come from Story Day 3 on YouTube; the Instagram versions are still pending."
+          ]
+        }
+      ],
       "invitation": "The Court awaits its first eligible community petition. Instagram Zaunites: comment on our posts to shape your faction's future."
     }
   ],
-  "ranks": ["Wanderer", "Settler", "Artisan", "Guildmaster", "Noble", "Royal Council"],
+  "callout": {
+    "title": "The dragon egg has cracked.",
+    "question": "Protect it or investigate it?",
+    "text": "Tell us in the comments on any of our platforms. Comments are read by the team; there is no vote count."
+  },
+  "ranks": [
+    "Wanderer",
+    "Settler",
+    "Artisan",
+    "Guildmaster",
+    "Noble",
+    "Royal Council"
+  ],
   "proposals": [
-    { "title": "Better Defences", "status": "open" },
-    { "title": "Raise an Army", "status": "open" },
-    { "title": "Dragon Sanctuary", "status": "open" }
+    {
+      "title": "Better Defences",
+      "status": "open"
+    },
+    {
+      "title": "Raise an Army",
+      "status": "open"
+    },
+    {
+      "title": "Dragon Sanctuary",
+      "status": "open"
+    }
   ]
 }

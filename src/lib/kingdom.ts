@@ -54,8 +54,11 @@ export interface StoryReleaseRecord {
 export interface StoryDayRecord {
   day: number;
   title: string;
-  publishedOn: string;
+  /** First official publication date; null only when the real date was never supplied. */
+  publishedOn: string | null;
   links?: Partial<Record<PlatformId, string>>;
+  /** Kingdom-wide story developments of this day, shown in the Chronicle. */
+  highlights?: string[];
   releases?: StoryReleaseRecord[];
 }
 
@@ -342,8 +345,10 @@ export function validateKingdom(raw: unknown, today: Date = new Date()): Validat
           errors.push(`${where}: day ${d.day} is beyond the ${totalDays}-day Hollowing countdown.`);
         }
         if (!isNonEmptyText(d.title, 120)) errors.push(`${where}: title is required (up to 120 characters).`);
-        if (!isRealDate(d.publishedOn)) {
-          errors.push(`${where}: publishedOn must be the date the episode was published, written like "2026-11-23".`);
+        if (d.publishedOn === null) {
+          warnings.push(`${where}: the publication date is not recorded. Add it when known ("publishedOn": "YYYY-MM-DD").`);
+        } else if (!isRealDate(d.publishedOn)) {
+          errors.push(`${where}: publishedOn must be the date the episode was published, written like "2026-11-23" (or null if unknown).`);
         } else {
           if (isFutureDate(d.publishedOn, today)) {
             errors.push(`${where}: publishedOn (${d.publishedOn}) is in the future. Only record episodes that are already published.`);
@@ -364,6 +369,11 @@ export function validateKingdom(raw: unknown, today: Date = new Date()): Validat
                 errors.push(`${where}: links.${key} must be a full https:// address.`);
               }
             }
+          }
+        }
+        if (d.highlights !== undefined) {
+          if (!Array.isArray(d.highlights) || !d.highlights.every((h) => isNonEmptyText(h, 240))) {
+            errors.push(`${where}: highlights must be a list of short texts (up to 240 characters each).`);
           }
         }
         if (d.releases !== undefined) {

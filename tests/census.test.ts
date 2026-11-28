@@ -24,6 +24,8 @@ function baseline(): KingdomData {
     instagram: { count: 1, verifiedAt: '2026-11-24', source: 'Instagram profile', method: 'manual' },
   };
   data.milestones.forEach((m, i) => (m.unlockedOn = i === 0 ? '2026-11-23' : i === 1 ? '2026-11-24' : null));
+  // A fixed story snapshot, so these tests don't depend on later story days.
+  data.story.storyDays = [{ day: 1, title: 'Day One', publishedOn: '2026-11-24' }];
   return data;
 }
 
