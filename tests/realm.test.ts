@@ -112,3 +112,11 @@ test('proposals are open ideas only: no votes, winners or rankings', () => {
   assert.ok(errors.some((e) => e.includes('no votes, winners or rankings')));
   assert.ok(errors.some((e) => e.includes('status must be "open"')));
 });
+
+test('Day 4 faction progress: bronze for the Ember, preparations for Moonveil, Stonewright work kept', () => {
+  assert.match(day('youtube', 4), /bronze equipment/);
+  assert.match(day('youtube', 4), /has not hatched/);
+  assert.match(day('instagram', 4), /scythe-bearing knight/);
+  assert.match(day('instagram', 4), /prepares/);
+  assert.match(day('tiktok', 4), /wall still stands, the house is still unfinished/);
+});

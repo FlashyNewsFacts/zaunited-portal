@@ -68,8 +68,7 @@ test('with nothing verified, the kingdom awaits verification and the Hollowing s
 
 test('combined total adds the three platforms', () => {
   const data = withCounts(load(), 3, 4, 5);
-  data.milestones[0].unlockedOn = '2026-11-20';
-  data.milestones[1].unlockedOn = '2026-11-20';
+  data.milestones.forEach((m, i) => (m.unlockedOn = i < 2 ? '2026-11-20' : null));
   assert.deepEqual(errorsFor(data), []);
   const view = deriveKingdom(data);
   assert.equal(view.combined, 12);
@@ -95,8 +94,7 @@ test('a reached milestone must be recorded before the build passes', () => {
 
 test('milestones stay unlocked when follower counts drop', () => {
   const data = withCounts(load(), 2, 0, 0);
-  data.milestones[0].unlockedOn = '2026-11-01';
-  data.milestones[1].unlockedOn = '2026-11-10';
+  data.milestones.forEach((m, i) => (m.unlockedOn = i === 0 ? '2026-11-01' : i === 1 ? '2026-11-10' : null));
   const { errors, warnings } = validateKingdom(data, TODAY);
   assert.deepEqual(errors, []);
   assert.equal(warnings.filter((w) => w.includes('stays unlocked')).length, 1);
@@ -349,10 +347,10 @@ test('planned releases are never counted as published, and the build warns until
   assert.ok(!validateKingdom(data, TODAY).warnings.some((w) => w.includes('none of its releases')));
 });
 
-test('canon: Days 1-3 are recorded once each, and the Hollowing shows 27 story days', () => {
+test('canon: Days 1-4 are recorded once each, and the Hollowing shows 26 story days', () => {
   const data = load();
-  assert.deepEqual(data.story.storyDays.map((d) => d.day), [1, 2, 3]);
-  assert.equal(deriveKingdom(data).storyDaysRemaining, 27);
+  assert.deepEqual(data.story.storyDays.map((d) => d.day), [1, 2, 3, 4]);
+  assert.equal(deriveKingdom(data).storyDaysRemaining, 26);
   const day3 = data.story.storyDays[2];
   assert.equal(day3.title, 'Season 1, Story Day 3: The Royal Foundations');
   assert.equal(day3.publishedOn, '2026-11-28');
@@ -376,9 +374,10 @@ test('Day 3: only the YouTube episode is published; TikTok and Instagram parts a
 
 test('Day 3: publishing the pending TikTok and Instagram parts later never moves the countdown', () => {
   const data = load();
+  const before = deriveKingdom(data).storyDaysRemaining;
   for (const r of data.story.storyDays[2].releases ?? []) r.status = 'published';
   assert.deepEqual(errorsFor(data), []);
-  assert.equal(deriveKingdom(data).storyDaysRemaining, 27);
+  assert.equal(deriveKingdom(data).storyDaysRemaining, before);
 });
 
 test('a story day with an unknown publication date warns, but never invents one', () => {
@@ -386,4 +385,32 @@ test('a story day with an unknown publication date warns, but never invents one'
   const { errors, warnings } = validateKingdom(data, TODAY);
   assert.deepEqual(errors, []);
   assert.ok(warnings.some((w) => w.includes('storyDays[1]') && w.includes('not recorded')));
+});
+
+test('Day 4 (The Village Rises): YouTube published, TikTok and Instagram pending, no invented links', () => {
+  const day4 = load().story.storyDays[3];
+  assert.equal(day4.title, 'Season 1, Story Day 4: The Village Rises');
+  assert.equal(day4.publishedOn, '2026-11-30');
+  assert.deepEqual(
+    day4.releases?.map((r) => `${r.platform} ${r.label}: ${r.status}`),
+    ['youtube Day 4 (combined episode): published', 'tiktok Part 1: planned', 'tiktok Part 2: planned', 'instagram Part 1: planned', 'instagram Part 2: planned'],
+  );
+  assert.ok(day4.releases?.every((r) => r.url === undefined));
+});
+
+test('Day 4 canon: the castle is unfinished, the egg unhatched, and the Herald presents but the King decides', () => {
+  const text = (load().story.storyDays[3].highlights ?? []).join(' ');
+  assert.match(text, /castle\. It is not finished/);
+  assert.match(text, /has not hatched/);
+  assert.match(text, /Herald presents petitions; decisions belong to the King/);
+  assert.match(text, /authority is absolute/);
+});
+
+test('the Village of Zaun is unlocked permanently on 30 Nov; earlier dates unchanged; 50 still locked', () => {
+  const view = deriveKingdom(load());
+  assert.deepEqual(
+    view.milestones.map((m) => [m.population, m.unlockedOn]),
+    [[1, '2026-11-23'], [10, '2026-11-24'], [25, '2026-11-30'], [50, null], [100, null]],
+  );
+  assert.equal(view.nextMilestone?.population, 50);
 });
