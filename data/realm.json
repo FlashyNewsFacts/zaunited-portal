@@ -31,6 +31,13 @@
             "A violet crack appears across the dragon egg. It has not hatched, and what lies within remains unknown.",
             "These are story developments, separate from the kingdom’s follower milestones."
           ]
+        },
+        {
+          "day": 4,
+          "points": [
+            "The Order develops bronze equipment, with smithing, mining and construction under way.",
+            "The cracked dragon egg reacts, but it has not hatched."
+          ]
         }
       ],
       "invitation": null
@@ -60,6 +67,12 @@
             "The Guild sets up its own faction tent and settlement area, one of Zaun’s three faction encampments.",
             "The Day 1 defensive wall still stands, and the house foundation is still unfinished."
           ]
+        },
+        {
+          "day": 4,
+          "points": [
+            "The Day 1 wall still stands, the house is still unfinished, and the Guild keeps its faction area."
+          ]
         }
       ],
       "invitation": "The Guild welcomes new petitions from TikTok Zaunites."
@@ -79,6 +92,12 @@
             "Commander O’Neill and Lieutenant Charlie return, and the Moonveil soldiers continue serving Zaun.",
             "The Court establishes its own encampment.",
             "These events come from Story Day 3 on YouTube; the Instagram versions are still pending."
+          ]
+        },
+        {
+          "day": 4,
+          "points": [
+            "The Court prepares cavalry and guards, a scythe-bearing knight, and an artillery construction project."
           ]
         }
       ],

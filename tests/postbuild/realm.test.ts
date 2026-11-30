@@ -47,7 +47,8 @@ test('the Royal Hierarchy lists the six ranks in order, with nobody promoted and
   const ranks = section('ranks');
   const names = [...ranks.matchAll(/<span class="rung-name">([^<]+)<\/span>/g)].map((m) => m[1]);
   assert.deepEqual(names, realm.ranks);
-  assert.match(text(ranks), /No Zaunite has been promoted yet/);
+  assert.match(text(ranks), /No Zaunite has been promoted through these ranks yet/);
+  assert.match(text(ranks), /King Mesmer’s authority is absolute/);
   assert.match(text(ranks), /Advancement rules: coming soon/);
 });
 

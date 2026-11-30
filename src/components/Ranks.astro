@@ -35,11 +35,16 @@ const { realm } = Astro.props;
       }
     </ol>
 
+    <p class="ranks-canon reveal">
+      King Mesmer’s authority is absolute: every faction, commander and royal official answers to the King.
+    </p>
+
     <div class="ranks-note card reveal">
       <span class="badge badge--muted">Advancement rules: coming soon</span>
       <p>
-        <strong>No Zaunite has been promoted yet.</strong> Ranks are part of the story: there are no accounts,
-        payments, automatic promotions or votes.
+        <strong>No Zaunite has been promoted through these ranks yet.</strong> Ranks are part of the story: there
+        are no accounts, payments, automatic promotions or votes. Story roles, such as the Royal Herald, are
+        separate from the ranks.
       </p>
     </div>
 
@@ -121,6 +126,14 @@ const { realm } = Astro.props;
     font-family: var(--font-display);
     font-weight: 700;
     color: var(--text);
+  }
+
+  .ranks-canon {
+    max-width: 40rem;
+    margin: 20px auto 0;
+    text-align: center;
+    font-family: var(--font-display);
+    color: var(--gold);
   }
 
   .ranks-note {

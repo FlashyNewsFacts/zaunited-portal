@@ -2,20 +2,20 @@
   "_readme": "Kingdom records for the ZAUNITED Kingdom Portal. Edit carefully: see docs/UPDATING-THE-KINGDOM.md. Never enter a number you have not verified yourself.",
   "population": {
     "youtube": {
-      "count": 15,
-      "verifiedAt": "2026-11-28",
+      "count": 19,
+      "verifiedAt": "2026-11-30",
       "source": "YouTube Studio",
       "method": "manual"
     },
     "tiktok": {
-      "count": 3,
-      "verifiedAt": "2026-11-28",
+      "count": 4,
+      "verifiedAt": "2026-11-30",
       "source": "TikTok profile",
       "method": "manual"
     },
     "instagram": {
-      "count": 6,
-      "verifiedAt": "2026-11-28",
+      "count": 10,
+      "verifiedAt": "2026-11-30",
       "source": "Instagram profile",
       "method": "manual"
     }
@@ -37,7 +37,7 @@
       "population": 25,
       "title": "The Village of Zaun",
       "description": "Homes rise from the rubble and the first lanterns are lit.",
-      "unlockedOn": null
+      "unlockedOn": "2026-11-30"
     },
     {
       "population": 50,
@@ -147,6 +147,47 @@
           {
             "platform": "youtube",
             "label": "Day 3 (combined episode)",
+            "status": "published"
+          },
+          {
+            "platform": "tiktok",
+            "label": "Part 1",
+            "status": "planned"
+          },
+          {
+            "platform": "tiktok",
+            "label": "Part 2",
+            "status": "planned"
+          },
+          {
+            "platform": "instagram",
+            "label": "Part 1",
+            "status": "planned"
+          },
+          {
+            "platform": "instagram",
+            "label": "Part 2",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "day": 4,
+        "title": "Season 1, Story Day 4: The Village Rises",
+        "publishedOn": "2026-11-30",
+        "highlights": [
+          "Zaun reaches Village status, and more villagers and facilities appear.",
+          "King Mesmer’s red residence begins to develop into a castle. It is not finished.",
+          "AkhiFR is appointed Royal Herald: after sounding a horn, the Herald announces petitions from a pedestal. The Herald presents petitions; decisions belong to the King.",
+          "Traders arrive, food supplies continue, and the settlement keeps growing.",
+          "The Hollowing’s mist approaches the treeline.",
+          "The cracked obsidian-violet dragon egg reacts, but it has not hatched.",
+          "King Mesmer’s authority is absolute: every faction, commander and royal official answers to the King."
+        ],
+        "releases": [
+          {
+            "platform": "youtube",
+            "label": "Day 4 (combined episode)",
             "status": "published"
           },
           {
